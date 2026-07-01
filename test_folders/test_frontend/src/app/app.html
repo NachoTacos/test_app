@@ -1,0 +1,100 @@
+<main style="padding: 20px;">
+  <h2>Dashboard</h2>
+
+  <div style="padding: 15px; border: 1px solid black; margin-bottom: 20px;">
+    <label>Cambiar de usuario: </label>
+    <select [(ngModel)]="usuarioLogueadoId" (change)="onUsuarioLogueadoChange()">
+      <option value="0">-- Seleccione un usuario para ingresar --</option>
+      <option *ngFor="let u of usuarios" [value]="u.idUsuario">
+        {{ u.nombre }} [{{ u.rol?.nombreRol }}]
+      </option>
+    </select>
+  </div>
+
+  <div *ngIf="!usuarioLogueado" style="padding: 20px; border: 1px solid black; text-align: center;">
+    <p>Selecciona un registro en la opción de cambiar de usuario para acceder a la gestión de datos.</p>
+  </div>
+
+  <div *ngIf="usuarioLogueado">
+    
+    <div *ngIf="usuarioLogueado.idRol === 1" style="padding: 15px; border: 1px solid black;">
+      <h3>Panel de Administración Global</h3>
+
+      <table border="1" style="border-collapse: collapse; width: 100%; margin-bottom: 20px;">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Rol Actual</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of usuarios">
+            <td>{{ user.idUsuario }}</td>
+            <td>{{ user.nombre }}</td>
+            <td>{{ user.rol?.nombreRol }}</td>
+            <td>
+              <button (click)="seleccionarUsuarioParaEditar(user)">Asignar/editar rol</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="usuarioDestinoId > 0" style="padding: 15px; border: 1px solid black;">
+        <h4>Configurar nuevo rol</h4>
+        
+        <label>Asignar rol: </label>
+        <select [(ngModel)]="nuevoRolId">
+          <option value="0">-- Seleccionar --</option>
+          <option value="1">Administrador</option>
+          <option value="2">Cliente</option>
+          <option value="3">Agente</option>
+        </select>
+
+        <button (click)="cambiarRol()" style="margin-left: 15px;">
+          Actualizar
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="usuarioLogueado.idRol === 2" style="padding: 20px; border: 1px solid black; text-align: center;">
+      <h1>¡Bienvenido, {{ usuarioLogueado.nombre }}!</h1>
+      
+      <hr style="border-top: 1px solid black; margin: 20px 0;">
+      
+      <p style="font-style: italic;">
+        Mis pasos en esta calle <br>
+        Resuenan<br>
+        En otra calle<br>
+        Donde<br>
+        Oigo mis pasos<br>
+        Pasar en esta calle<br>
+        Donde<br>
+        Sólo es real la niebla.<br>
+      </p>
+    </div>
+
+    <div *ngIf="usuarioLogueado.idRol === 3" style="padding: 15px; border: 1px solid black;">
+      <h3>Panel Operativo de Agente - Listado de Clientes Registrados</h3>
+      
+      <table border="1" style="border-collapse: collapse; width: 100%;">
+        <thead>
+          <tr>
+            <th>ID Cliente</th>
+            <th>Nombre Completo</th>
+            <th>Rol asignado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let cliente of clientes">
+            <td>{{ cliente.idUsuario }}</td>
+            <td>{{ cliente.nombre }}</td>
+            <td>{{ cliente.rol?.nombreRol }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</main>
