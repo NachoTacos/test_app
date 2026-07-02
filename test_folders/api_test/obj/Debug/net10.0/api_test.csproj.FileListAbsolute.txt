@@ -98,3 +98,4 @@
 /home/nachotacos/Documents/test/test_folders/api_test/obj/Debug/net10.0/api_test.pdb
 /home/nachotacos/Documents/test/test_folders/api_test/obj/Debug/net10.0/api_test.genruntimeconfig.cache
 /home/nachotacos/Documents/test/test_folders/api_test/obj/Debug/net10.0/ref/api_test.dll
+/home/nachotacos/Documents/test/test_folders/api_test/obj/Debug/net10.0/api_test.sourcelink.json

@@ -1,10 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app';
+import { provideHttpClient } from '@angular/common/http';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
+      providers: [provideHttpClient()] 
     }).compileComponents();
   });
 
@@ -14,10 +16,14 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render the Dashboard title', async () => {
     const fixture = TestBed.createComponent(AppComponent);
+    // Disparamos la detección de cambios inicial
+    fixture.detectChanges(); 
     await fixture.whenStable();
+    
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, test_frontend');
+    // Alineamos la expectativa con tu etiqueta <h2> actual
+    expect(compiled.querySelector('h2')?.textContent).toContain('Dashboard');
   });
 });

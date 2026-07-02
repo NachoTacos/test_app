@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { UsuariosService, Usuario } from './usuarios.service';
+import { UsuariosService, Usuario } from './services/usuarios.service';
 
 @Component({
   selector: 'app-root',
@@ -12,12 +12,12 @@ import { UsuariosService, Usuario } from './usuarios.service';
 })
 export class AppComponent implements OnInit {
   usuarios: Usuario[] = [];
-  clientes: Usuario[] = []; // Lista filtrada para la vista de Agente
+  clientes: Usuario[] = []; 
   
   usuarioLogueado: Usuario | null = null;
-  usuarioLogueadoId: number = 0; // Controla el selector de sesión
+  usuarioLogueadoId: number = 0; 
   
-  usuarioDestinoId: number = 0; // Controla qué usuario se va a editar
+  usuarioDestinoId: number = 0; 
   nuevoRolId: number = 0;
 
   constructor(
@@ -33,11 +33,8 @@ export class AppComponent implements OnInit {
     this.usuariosService.getUsuarios().subscribe({
       next: (data) => {
         this.usuarios = data;
-        
-        // Filtrar inmediatamente los usuarios que tengan rol de Cliente
         this.clientes = data.filter(u => u.idRol === 2 || u.rol?.nombreRol === 'Cliente');
         
-        // Mantener actualizada la sesión si se realiza un cambio de rol
         if (this.usuarioLogueado) {
           const actualizado = data.find(u => u.idUsuario === this.usuarioLogueado?.idUsuario);
           if (actualizado) this.usuarioLogueado = actualizado;
@@ -57,7 +54,6 @@ export class AppComponent implements OnInit {
       this.usuarioLogueado = this.usuarios.find(u => u.idUsuario === id) || null;
     }
     
-    // Limpiar el estado de edición al cambiar de usuario logueado
     this.usuarioDestinoId = 0;
     this.nuevoRolId = 0;
     this.cdr.detectChanges();
